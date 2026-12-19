@@ -1,0 +1,11 @@
+{
+  "name": "DESPEGUE · Del aro a la hundida",
+  "short_name": "DESPEGUE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fa",
+  "theme_color": "#ea580c",
+  "lang": "es-UY"
+}
