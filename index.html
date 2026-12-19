@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DESPEGUE">
+<link rel="manifest" href="./manifest.json">
+<title>DESPEGUE · Del aro a la hundida</title>
+<style>
+:root{--bg:#f4f6fa;--card:#ffffff;--card2:#f8fafc;--line:#e2e8f0;--txt:#0f172a;--mut:#64748b;--ac:#ea580c;--ac-light:#fb923c;--ac-dark:#c2410c;--ac2:#2563eb;--ok:#16a34a;--warn:#d97706;--soft:#f1f5f9;--shadow:0 2px 12px rgba(15,23,42,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5;overscroll-behavior-y:contain}
+body{background:linear-gradient(180deg,#eef2f7 0%,#f4f6fa 40%);min-height:100vh}
+button,input{font-family:inherit}h1,h2,h3,p{margin:0}
+.app-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:540px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#fb923c,#ea580c);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;box-shadow:0 4px 14px rgba(234,88,12,.35)}
+.brand-info{line-height:1.15}
+.brand-name{font-size:19px;font-weight:900;letter-spacing:.14em}
+.brand-slogan{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.header-btn{width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.wrap{max-width:540px;margin:0 auto;padding:14px 14px 100px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 12px;padding-bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;max-width:540px;width:100%;box-shadow:0 -4px 20px rgba(15,23,42,.06)}
+.nav-item{flex:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:10px}
+.nav-item.active{color:var(--ac)}
+.nav-ic{font-size:22px;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;position:relative;overflow:hidden}
+.card-accent{border-color:rgba(234,88,12,.3);background:linear-gradient(145deg,#ffffff,#fff7ed)}
+.card-accent::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+.fecha{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.08;margin:2px 0 12px;text-transform:capitalize}
+.bloque{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.15}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+.fase{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:4px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px}
+.badge{display:inline-block;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.badge.intenso{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+.badge.suave{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+.badge.tecnica{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe}
+.badge.libre{background:#e2e8f0;color:#475569;border:1px solid #cbd5e1}
+.badge.sm{padding:3px 8px;font-size:9px}
+.nota{margin-top:12px;padding:11px 14px;background:#fff7ed;border-left:3px solid var(--ac);border-radius:10px;font-size:14px;color:#9a3412;font-weight:600}
+.nota.ok{background:#f0fdf4;border-color:var(--ok);color:#166534}
+.btn{display:block;width:100%;min-height:58px;border:0;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;padding:14px;text-align:center}
+.btn-primary{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;box-shadow:0 4px 16px rgba(234,88,12,.35)}
+.btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line);min-height:48px;font-size:15px;box-shadow:var(--shadow)}
+.btn-sec{background:var(--soft);color:var(--txt);border:1px solid var(--line);min-height:52px;font-size:16px}
+.mt{margin-top:12px}
+.goal-tracker{display:flex;align-items:center;gap:4px;padding:16px 4px;margin:4px 0}
+.goal{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.4}
+.goal.active,.goal.done{opacity:1}
+.goal-icon{font-size:26px;line-height:1}
+.goal-name{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.goal.done .goal-name{color:var(--ok)}
+.goal.active .goal-name{color:var(--ac)}
+.goal-cm{font-size:14px;font-weight:900}
+.goal-line{flex:.4;height:2px;background:var(--line);border-radius:2px;margin-top:-14px;position:relative}
+.goal-line.done{background:linear-gradient(90deg,var(--ac),var(--ok))}
+.goal-line.done::before{content:"✓";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--ok);color:#fff;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.puntos{display:flex;gap:5px;margin:12px 0 8px}
+.punto{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.punto.on{background:linear-gradient(90deg,#fb923c,#ea580c)}
+.pt{font-size:13px;font-weight:700;color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#fb923c,#ea580c)}
+.kpi{display:flex;gap:8px;margin-top:14px}
+.kpi div{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center}
+.kpi b{display:block;font-size:22px;font-weight:900;color:var(--ac)}
+.kpi span{font-size:10px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.hitos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hito{font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--mut)}
+.hito.now{background:#fff7ed;border-color:var(--ac);color:var(--ac)}
+.fila{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;color:var(--txt);font-size:15px;text-align:left;cursor:pointer;box-shadow:var(--shadow)}
+.fila.sig{border-color:var(--ac);background:linear-gradient(145deg,#ffffff,#fff7ed)}
+.fila.selected{border-color:var(--ac);background:#fff7ed}
+.fila .f{flex:1;font-weight:800;line-height:1.25}
+.fila small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:2px}
+.chk{color:var(--ok);font-size:18px;opacity:0;font-weight:900}
+.fila.done .chk{opacity:1}
+.fila.done{opacity:.65}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.sw{min-width:70px;min-height:40px;border-radius:99px;font-weight:800;font-size:14px;cursor:pointer;background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.sw.on{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;border-color:var(--ac)}
+.inp{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:17px;background:var(--card);color:var(--txt);outline:none}
+.mini{width:44px;height:44px;border-radius:12px;font-size:22px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--txt);cursor:pointer;box-shadow:var(--shadow)}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:13px;font-weight:800;padding:9px 13px;border-radius:11px;min-height:40px;cursor:pointer;box-shadow:var(--shadow)}
+.rut{max-width:540px;margin:0 auto;padding:0 14px 140px}
+.prog{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:12px 0}
+.prog-bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#fb923c,#ea580c);transition:width .3s}
+.topbar{display:flex;justify-content:space-between;gap:8px;margin:8px 0 14px}
+.ronda{font-size:13px;font-weight:800;color:var(--ac);margin-top:4px;letter-spacing:.05em;text-transform:uppercase}
+.ej-nombre{font-size:30px;line-height:1.1;margin:10px 0 8px;font-weight:900;letter-spacing:-.02em}
+.reps{font-size:24px;font-weight:900;color:var(--ac);margin-bottom:16px}
+.video{position:relative;width:100%;aspect-ratio:16/11;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff,#f1f5f9)}
+.fig{width:100%;height:100%;display:block}
+.fig .suelo{stroke:#94a3b8;stroke-width:4;stroke-linecap:round}
+.fig .cab{stroke:#0f172a;stroke-width:2;fill:#fff}
+.fig .torso{stroke:#0f172a;stroke-width:14;stroke-linecap:round;fill:none}
+.fig .limb{stroke:#0f172a;stroke-width:12;stroke-linecap:round;fill:none}
+.fig .limb-back{stroke:#94a3b8;stroke-width:10;stroke-linecap:round;fill:none}
+.fig .limb-arm{stroke:#0f172a;stroke-width:10;stroke-linecap:round;fill:none}
+.fig .t{stroke:#0f172a;stroke-width:16;stroke-linecap:round;fill:none}
+.fig .surface{font-size:10px;font-weight:800;letter-spacing:.18em;fill:#94a3b8;text-anchor:middle}
+.all{transform-origin:160px 196px}.ar{transform-origin:160px 108px}.lg{transform-origin:160px 148px}
+.a-pogohop .all{animation:kpg .3s ease-in-out infinite}
+@keyframes kpg{50%{transform:translateY(-10px)}}
+.a-side .all{animation:ksd .8s ease-in-out infinite}
+@keyframes ksd{0%{transform:translate(-40px,0)}25%{transform:translate(0,-22px)}50%{transform:translate(40px,0)}75%{transform:translate(0,-22px)}100%{transform:translate(-40px,0)}}
+@media (prefers-reduced-motion:reduce){.fig *{animation:none!important}}
+.ley{position:absolute;left:12px;bottom:9px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.tempo{position:absolute;right:12px;bottom:9px;background:rgba(234,88,12,.92);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:.05em}
+.desc{font-size:16px;margin-top:16px;line-height:1.55;color:#334155}
+.descanso{font-size:14px;color:var(--mut);font-weight:700;margin-top:14px}
+.crono-box{margin-top:16px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.crono{font-variant-numeric:tabular-nums;font-size:52px;font-weight:900;text-align:center;letter-spacing:2px;color:var(--mut);margin-bottom:10px}
+.crono.activo{color:var(--ac)}
+.crono.listo{color:var(--ok)}
+.crow{display:flex;gap:8px}.crow .btn:first-child{flex:2}.crow .btn:last-child{flex:1}
+.footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:25;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(244,246,250,0),rgba(244,246,250,.98) 30%);max-width:540px;width:100%}
+.centro{text-align:center;padding:40px 6px 0}
+.centro h1{font-size:30px;font-weight:900;line-height:1.12;margin-bottom:12px;letter-spacing:-.02em}
+.centro p{font-size:17px;color:var(--mut);margin-bottom:22px}
+.icono{font-size:64px;line-height:1;margin-bottom:16px}
+.stats{display:flex;gap:10px;margin:0 0 22px}
+.stat{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 8px}
+.stat b{display:block;font-size:26px;font-weight:900;color:var(--ac)}
+.stat span{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.small{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
+.contactos{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;color:var(--mut);margin-top:8px}
+.suelo-card{display:flex;gap:8px;margin:0 0 14px}
+.suelo-item{flex:1;background:var(--card);border:1.5px solid rgba(234,88,12,.35);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:0 2px 10px rgba(234,88,12,.1)}
+.suelo-item-lbl{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:4px}
+.suelo-item-val{font-size:16px;font-weight:900;color:var(--ac);display:block}
+body.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,60%{background:#bbf7d0}100%{background:var(--bg)}}
+</style>
+</head>
+<body>
+<div id="main"></div>
+<script>
+"use strict";
+function E(n,r,s,a,f,d,t){return{n:n,r:r,s:s,a:a,f:f,d:d,t:t||""}}
+
+var W=[
+E("Trote suave en el lugar","45 segundos",45,"jog","Piernas","Trotá liviano con la planta del pie. Tobillos, rodillas y cadera en flexo-extensión alternada. Brazos sueltos.","0.8 s/ciclo"),
+E("Movilidad de tobillos y cadera","40 segundos",40,"mob","Tobillos y cadera","Círculos de tobillo, rodilla y cadera. Piernas y brazos alternados en círculos suaves.","2.4 s/ciclo"),
+E("Sentadilla lenta con brazos","10 repeticiones",0,"squat","Piernas","Bajá flexionando cadera, rodilla y tobillo a la vez. Subí extendiendo las tres articulaciones con los brazos al frente.","3 s/rep"),
+E("Skipping alto","30 segundos",30,"skip","Elásticos","Una rodilla sube hasta la cadera con la otra pierna extendida. Alterna rápido. Contacto corto con el piso.","0.6 s/ciclo"),
+E("Pogos suaves","20 segundos",20,"pogohop","Tobillos","Saltitos solo con tobillos, rodillas casi estiradas. Cadera estable.","0.3 s/salto")
+];
+
+var C=[
+E("Pantorrilla en la pared","30 s por lado",30,"hold-calf","Pantorrilla","Pierna de atrás estirada con tobillo en flexión dorsal. Cadera adelante, torso recto.","30 s"),
+E("Cuádriceps de pie","30 s por lado",30,"hold-quad","Muslo","Parado en una pierna, la otra flexionada atrás con el talón al glúteo. Cadera neutra.","30 s"),
+E("Flexor de cadera","30 s por lado",30,"hold-hip","Cadera","Zancada baja con la rodilla trasera apoyada. Cadera adelante, rodilla delantera a 90°.","30 s")
+];
+
+var SES=[
+{id:1,t:"Fuerza + Pliometría Vertical",tag:"Fuerza",cl:"tecnica",rr:60,rest:"Descansá 60 s. Movimiento controlado, saltos con máxima intención.",b:[
+E("Sentadilla con peso corporal 3-1-1","8 repeticiones",0,"squat","Cuádriceps y glúteos","Bajá en 3 s con flexión de cadera, rodilla y tobillo. Pausá 1 s y subí explosivo extendiendo las tres. Brazos al frente.","3 s/rep"),
+E("Saltos verticales máximos (CMJ)","4 repeticiones",0,"jump","Salto vertical","Contramovimiento: bajá flexionando cadera, rodilla y tobillo y saltá extendiendo con flexión plantar de tobillo. Brazos suben.","1.6 s/rep"),
+E("Zancadas alternas","6 por pierna",0,"lunge","Glúteo y cuádriceps","Rodilla delantera adelante y flexionada; rodilla de atrás baja hacia el piso. Empujá extendiendo cadera y rodilla.","3 s/rep"),
+E("Elevación de talones de pie","12 repeticiones",0,"calf","Gemelos y tobillo","Subí a la punta con flexión plantar de tobillo, pausá 1 s arriba y bajá en 3 s. Rodillas casi estiradas.","2 s/rep")]},
+
+{id:2,t:"Pliometría Horizontal + Core",tag:"Explosivo",cl:"intenso",rr:90,rest:"Descansá 90 s. Cada salto con intención máxima; si perdés altura, cortá la serie.",b:[
+E("Saltos horizontales (broad jump)","4 repeticiones",0,"broad","Potencia horizontal","Balanceá los brazos y saltá hacia adelante extendiendo cadera, rodilla y tobillo. Aterrizá con ambos pies flexionando para absorber.","2.4 s/rep"),
+E("Saltos laterales sobre una línea","6 (3 por lado)",0,"side","Tobillos y coordinación","Saltá de lado a lado con rodillas semiflexionadas. Cadera estable en el plano frontal.","0.8 s/ciclo"),
+E("Plancha frontal","35 segundos",35,"plank","Core","Antebrazos con codos debajo de los hombros. Caderas niveladas, rodillas extendidas, tobillos en flexión dorsal.","35 s"),
+E("Puente de glúteos","10 repeticiones",0,"bridge","Glúteos","Boca arriba con rodillas flexionadas. Elevá la cadera extendiendo cadera (glúteos). Bajá lento.","3 s/rep")]},
+
+{id:3,t:"Fuerza Unilateral + Pliometría Reactiva",tag:"Técnica",cl:"tecnica",rr:75,rest:"Descansá 75 s. Técnica limpia antes que más repeticiones.",b:[
+E("Sentadilla búlgara (pie trasero elevado)","6 por pierna",0,"bulgarian","Glúteo y cuádriceps","Pie trasero elevado en un escalón. Bajá flexionando cadera, rodilla y tobillo de la pierna delantera. Empujá extendiendo las tres.","3 s/rep"),
+E("Saltos de tijera (split jumps)","4 por pierna",0,"splitjump","Potencia unilateral","Desde zancada, saltá y cambiá de pierna en el aire. Flexión y extensión rápida. Aterrizá en la posición opuesta.","1.6 s/rep"),
+E("Pogo hops (saltos reactivos)","8 repeticiones",0,"pogohop","Tobillos y tendón","Saltá solo con tobillos, rodillas casi estiradas. Contacto mínimo con el suelo.","0.3 s/salto"),
+E("Sentadilla isométrica en pared","35 segundos",35,"hold-wall","Cuádriceps y rodilla","Espalda en la pared, muslos paralelos al suelo, rodillas a 90° sobre tobillos.","35 s")]},
+
+{id:4,t:"Potencia y Velocidad de Aplicación",tag:"Explosivo",cl:"intenso",rr:90,rest:"Descansá 90 s. Calidad máxima: si el salto baja, detené la serie.",b:[
+E("Sentadilla con salto (bodyweight)","5 repeticiones",0,"jump","Potencia explosiva","Bajá a media sentadilla flexionando cadera, rodilla y tobillo, pausá 1 s y saltá extendiendo las tres. Aterrizá suave y volvé a bajar.","1.6 s/rep"),
+E("Saltos verticales máximos (CMJ)","3 repeticiones",0,"jump","Altura máxima","Contramovimiento con flexión de cadera, rodilla y tobillo. Salto máximo con extensión y flexión plantar. Aterrizaje flexionando.","1.6 s/rep"),
+E("Skipping (rodillas altas) en el sitio","20 segundos",20,"skip","Velocidad de pierna","Rodillas a la altura de la cadera alternadas. Contacto corto. Brazos con codos a 90°.","0.6 s/ciclo"),
+E("Plancha lateral","20 s por lado",20,"sideplank","Oblicuos","De costado, antebrazo con codo debajo del hombro. Cadera arriba, rodillas extendidas, tobillos en flexión dorsal.","20 s")]}
+];
+
+var SUELO={
+1:{c:"Championes",s:"Pasto"},
+2:{c:"Championes",s:"Hormigón"},
+3:{c:"Descalzo",s:"Pasto"},
+4:{c:"Championes",s:"Pasto"}
+};
+
+var GOALS=[
+{cm:305,name:"Aro",icon:"🏀"},
+{cm:315,name:"Pelota",icon:"🎯"},
+{cm:325,name:"Hundida",icon:"🔥"}
+];
+
+function sueloBox(s){
+var u=SUELO[s.id];
+return '<div class="suelo-card"><div class="suelo-item"><span class="suelo-item-lbl">👟 Calzado</span><span class="suelo-item-val">'+esc(u.c)+'</span></div><div class="suelo-item"><span class="suelo-item-lbl">📍 Suelo</span><span class="suelo-item-val">'+esc(u.s)+'</span></div></div>';
+}
+
+var META=305,FIN=new Date(2027,4,1,12),INICIO_DEF="2026-12-28";
+var NIV={1:"Fase 1 · Base: técnica y aterrizajes silenciosos. Si hay dolor, pará.",2:"Fase 2 · Desarrollo: máxima intención en cada salto y descanso completo.",3:"Fase 3 · Pico: máxima exigencia. Saltos a máxima intención y, si querés, descalzo en pasto."};
+
+var K="despegue305-v6";
+function pad(n){return(n<10?"0":"")+n}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parseF(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2],12)}
+function def(){return{start:"",plan:INICIO_DEF,up:0,cc:0,done:[],total:0,hist:{},rest:[],meds:[],r0:290,wake:true,hora:"18:30",sess:null,cend:"",lastCheckin:"",checkinHistory:[],checkinResult:null}}
+function load(){try{var o=JSON.parse(localStorage.getItem(K));if(o&&typeof o==="object"){var d=def();for(var k in o)d[k]=o[k];return d}}catch(e){}return def()}
+var st=load();
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+var estado={vista:"inicio",ses:null,pant:[],i:0,marcado:false};
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function nivel(){var c=st.cc+1,b=c<=1?1:c<=6?2:3;return Math.min(10,Math.max(1,b+(st.up||0)))}
+function faseActual(){var s=semanaN();if(s<=4)return 1;if(s<=12)return 2;return 3}
+function rondasDe(s){var n=nivel();return s.fix||(n>=5?5:n>=2?4:3)}
+function proxima(){for(var i=0;i<SES.length;i++)if(st.done.indexOf(SES[i].id)<0)return SES[i];return SES[0]}
+function sesPorId(id){for(var i=0;i<SES.length;i++)if(SES[i].id==id)return SES[i]}
+function iniF(){return st.start?parseF(st.start):(st.plan?parseF(st.plan):new Date())}
+function semanaN(){return st.start?Math.floor((Date.now()-parseF(st.start))/(7*864e5))+1:0}
+function hoyS(){return ymd(new Date())}
+function weeksSince(dstr){if(!dstr)return 999;var d=parseF(dstr);return Math.floor((Date.now()-d)/(7*864e5))}
+function shouldCheckin(){
+  if(!st.start)return false;
+  if(st.total<6)return false;
+  var ref=st.lastCheckin||st.start;
+  if(weeksSince(ref)<2)return false;
+  var anyRecent=false;
+  for(var k in st.hist){if(weeksSince(k)<=3){anyRecent=true;break}}
+  return anyRecent;
+}
+function expectedHeightAt(weeks){
+  var ini=iniF();
+  var totWeeks=Math.max(1,(FIN-ini)/(7*864e5));
+  var frac=Math.min(1,Math.max(0,weeks/totWeeks));
+  return st.r0+(META-st.r0)*frac;
+}
+
+/* ======== ANIMACIONES DE COSTADO (SMIL) ======== */
+var SIDE = {
+  squat: { dur:3, legs:1, fr:[
+    {t:0,   y:0,  th:0,   sh:0,   ua:0,   fa:0},
+    {t:0.3, y:25, th:-50, sh:100, ua:-30, fa:-30},
+    {t:0.6, y:25, th:-50, sh:100, ua:-30, fa:-30},
+    {t:1,   y:0,  th:0,   sh:0,   ua:0,   fa:0}
+  ]},
+  jump: { dur:1.6, legs:1, fr:[
+    {t:0,   y:0,   th:0,   sh:0,   ua:0,    fa:0},
+    {t:0.15,y:25,  th:-50, sh:100, ua:30,   fa:30},
+    {t:0.35,y:-40, th:0,   sh:0,   ua:-140, fa:-20},
+    {t:0.55,y:-40, th:0,   sh:0,   ua:-140, fa:-20},
+    {t:0.72,y:20,  th:-45, sh:90,  ua:-30,  fa:-30},
+    {t:0.86,y:25,  th:-50, sh:100, ua:-20,  fa:-20},
+    {t:1,   y:0,   th:0,   sh:0,   ua:0,    fa:0}
+  ]},
+  lunge: { dur:3, legs:2, fr:[
+    {t:0,   y:0,  th:0,   sh:0,   th2:0,  sh2:0,  ua:0,   fa:0},
+    {t:0.3, y:35, th:-60, sh:120, th2:10, sh2:80, ua:-20, fa:-20},
+    {t:0.6, y:35, th:-60, sh:120, th2:10, sh2:80, ua:-20, fa:-20},
+    {t:1,   y:0,  th:0,   sh:0,   th2:0,  sh2:0,  ua:0,   fa:0}
+  ]},
+  bulgarian: { dur:3, legs:2, fr:[
+    {t:0,   y:10, th:-30, sh:65,  th2:30, sh2:80, ua:0,  fa:0},
+    {t:0.3, y:25, th:-50, sh:100, th2:30, sh2:80, ua:0,  fa:0},
+    {t:0.6, y:25, th:-50, sh:100, th2:30, sh2:80, ua:0,  fa:0},
+    {t:1,   y:10, th:-30, sh:65,  th2:30, sh2:80, ua:0,  fa:0}
+  ]},
+  broad: { dur:2.4, legs:1, fr:[
+    {t:0,   x:0,  y:0,   th:0,   sh:0,   ua:0,    fa:0},
+    {t:0.18,x:0,  y:25,  th:-50, sh:100, ua:30,   fa:30},
+    {t:0.32,x:0,  y:25,  th:-50, sh:100, ua:30,   fa:30},
+    {t:0.5, x:25, y:-30, th:0,   sh:0,   ua:-140, fa:-30},
+    {t:0.68,x:50, y:-15, th:-30, sh:60,  ua:-60,  fa:-30},
+    {t:0.85,x:70, y:20,  th:-45, sh:85,  ua:-30,  fa:-20},
+    {t:1,   x:80, y:0,   th:0,   sh:0,   ua:0,    fa:0}
+  ]},
+  calf: { dur:2, legs:1, fr:[
+    {t:0,   y:0,  th:0, sh:0, ua:0,  fa:0},
+    {t:0.4, y:-4, th:0, sh:0, ua:-20,fa:-20},
+    {t:0.6, y:-4, th:0, sh:0, ua:-20,fa:-20},
+    {t:1,   y:0,  th:0, sh:0, ua:0,  fa:0}
+  ]},
+  splitjump: { dur:1.6, legs:2, fr:[
+    {t:0,   y:30, th:-60, sh:120, th2:10,  sh2:80,  ua:-20, fa:-20},
+    {t:0.15,y:30, th:-60, sh:120, th2:10,  sh2:80,  ua:-20, fa:-20},
+    {t:0.3, y:-35,th:0,   sh:0,   th2:0,   sh2:0,   ua:-140,fa:-20},
+    {t:0.5, y:30, th:10,  sh:80,  th2:-60, sh2:120, ua:-20, fa:-20},
+    {t:0.65,y:30, th:10,  sh:80,  th2:-60, sh2:120, ua:-20, fa:-20},
+    {t:0.8, y:-35,th:0,   sh:0,   th2:0,   sh2:0,   ua:-140,fa:-20},
+    {t:1,   y:30, th:-60, sh:120, th2:10,  sh2:80,  ua:-20, fa:-20}
+  ]},
+  jog: { dur:0.8, legs:2, fr:[
+    {t:0,   y:0,  th:-25, sh:35,  th2:20,  sh2:-20, ua:-15,fa:-30},
+    {t:0.25,y:-6, th:-12, sh:18,  th2:10,  sh2:-10, ua:-25,fa:-40},
+    {t:0.5, y:0,  th:20,  sh:-20, th2:-25, sh2:35,  ua:-15,fa:-30},
+    {t:0.75,y:-6, th:10,  sh:-10, th2:-12, sh2:18,  ua:-25,fa:-40},
+    {t:1,   y:0,  th:-25, sh:35,  th2:20,  sh2:-20, ua:-15,fa:-30}
+  ]},
+  skip: { dur:0.6, legs:2, fr:[
+    {t:0,   y:0,  th:-80, sh:90,  th2:0,  sh2:0,   ua:-70,fa:-50},
+    {t:0.25,y:-8, th:-40, sh:45,  th2:0,  sh2:0,   ua:-50,fa:-40},
+    {t:0.5, y:0,  th:0,   sh:0,   th2:-80,sh2:90,  ua:-70,fa:-50},
+    {t:0.75,y:-8, th:0,   sh:0,   th2:-40,sh2:45,  ua:-50,fa:-40},
+    {t:1,   y:0,  th:-80, sh:90,  th2:0,  sh2:0,   ua:-70,fa:-50}
+  ]},
+  mob: { dur:2.4, legs:2, fr:[
+    {t:0,   y:0, th:-20, sh:25,  th2:20,  sh2:-20, ua:0,  fa:0},
+    {t:0.5, y:0, th:20,  sh:-20, th2:-20, sh2:25,  ua:-30,fa:-30},
+    {t:1,   y:0, th:-20, sh:25,  th2:20,  sh2:-20, ua:0,  fa:0}
+  ]},
+  'hold-wall': { dur:1, legs:1, fr:[
+    {t:0, y:25, th:-50, sh:100, ua:-30, fa:-30},
+    {t:1, y:25, th:-50, sh:100, ua:-30, fa:-30}
+  ]},
+  'hold-hip': { dur:1, legs:2, fr:[
+    {t:0, y:35, th:-60, sh:120, th2:10, sh2:80, ua:-20, fa:-20},
+    {t:1, y:35, th:-60, sh:120, th2:10, sh2:80, ua:-20, fa:-20}
+  ]},
+  'hold-quad': { dur:1, legs:2, fr:[
+    {t:0, y:0, th:0, sh:0, th2:0, sh2:160, ua:30, fa:30},
+    {t:1, y:0, th:0, sh:0, th2:0, sh2:160, ua:30, fa:30}
+  ]},
+  'hold-calf': { dur:1, legs:2, fr:[
+    {t:0, y:0, th:-15, sh:30, th2:30, sh2:0, ua:0, fa:0},
+    {t:1, y:0, th:-15, sh:30, th2:30, sh2:0, ua:0, fa:0}
+  ]}
+};
+
+function buildLegGroup(fr, kt, dur, thKey, shKey, isBack){
+  var thV = fr.map(function(f){return f[thKey]||0}).join(';');
+  var shV = fr.map(function(f){return f[shKey]||0}).join(';');
+  var cls = isBack ? 'limb-back' : 'limb';
+  return '<g>'
+    +'<animateTransform attributeName="transform" type="rotate" values="'+thV+'" keyTimes="'+kt+'" dur="'+dur+'s" repeatCount="indefinite"/>'
+    +'<line class="'+cls+'" x1="0" y1="0" x2="0" y2="35"/>'
+    +'<g transform="translate(0,35)"><g>'
+    +'<animateTransform attributeName="transform" type="rotate" values="'+shV+'" keyTimes="'+kt+'" dur="'+dur+'s" repeatCount="indefinite"/>'
+    +'<line class="'+cls+'" x1="0" y1="0" x2="0" y2="35"/>'
+    +'</g></g></g>';
+}
+
+function sideAnimSVG(cfg, focus, surface, tempo){
+  var fr = cfg.fr, dur = cfg.dur;
+  var kt = fr.map(function(f){return f.t}).join(';');
+  var trV = fr.map(function(f){return (f.x||0)+' '+(f.y||0)}).join(';');
+  var uaV = fr.map(function(f){return f.ua||0}).join(';');
+  var faV = fr.map(function(f){return f.fa||0}).join(';');
+  var backLeg = cfg.legs===2 ? buildLegGroup(fr, kt, dur, 'th2', 'sh2', true) : '';
+  return '<svg class="fig" viewBox="0 0 320 220">'
+    +'<line class="suelo" x1="15" y1="196" x2="305" y2="196"/>'
+    +'<text class="surface" x="160" y="212">'+esc(surface)+'</text>'
+    +'<g transform="translate(165,120)"><g>'
+    +'<animateTransform attributeName="transform" type="translate" values="'+trV+'" keyTimes="'+kt+'" dur="'+dur+'s" repeatCount="indefinite"/>'
+    +backLeg
+    +'<line class="torso" x1="0" y1="0" x2="0" y2="-50"/>'
+    +'<circle class="cab" cx="0" cy="-65" r="13"/>'
+    +'<g transform="translate(0,-50)"><g>'
+    +'<animateTransform attributeName="transform" type="rotate" values="'+uaV+'" keyTimes="'+kt+'" dur="'+dur+'s" repeatCount="indefinite"/>'
+    +'<line class="limb-arm" x1="0" y1="0" x2="0" y2="25"/>'
+    +'<g transform="translate(0,25)"><g>'
+    +'<animateTransform attributeName="transform" type="rotate" values="'+faV+'" keyTimes="'+kt+'" dur="'+dur+'s" repeatCount="indefinite"/>'
+    +'<line class="limb-arm" x1="0" y1="0" x2="0" y2="22"/>'
+    +'</g></g></g></g>'
+    +buildLegGroup(fr, kt, dur, 'th', 'sh', false)
+    +'</g></g></svg>'
+    +'<div class="ley">Foco: '+esc(focus)+'</div>'
+    +'<div class="tempo">'+esc(tempo)+'</div>';
+}
+
+function frontSVG(a, focus, surface, tempo){
+  return '<svg class="fig a-'+a+'" viewBox="0 0 320 220">'
+    +'<line class="suelo" x1="15" y1="196" x2="305" y2="196"/>'
+    +'<text class="surface" x="160" y="212">'+esc(surface)+'</text>'
+    +'<g class="all">'
+    +'<g class="lg" style="--s:1"><line class="limb" x1="160" y1="140" x2="146" y2="190"/></g>'
+    +'<g class="lg" style="--s:-1"><line class="limb" x1="160" y1="140" x2="174" y2="190"/></g>'
+    +'<line class="t" x1="160" y1="83" x2="160" y2="142"/>'
+    +'<circle class="cab" cx="160" cy="66" r="13"/>'
+    +'<g class="ar" style="--s:1"><line class="limb-arm" x1="160" y1="90" x2="144" y2="130"/></g>'
+    +'<g class="ar" style="--s:-1"><line class="limb-arm" x1="160" y1="90" x2="176" y2="130"/></g>'
+    +'</g></svg>'
+    +'<div class="ley">Foco: '+esc(focus)+'</div>'
+    +'<div class="tempo">'+esc(tempo)+'</div>';
+}
+
+function plankSVG(focus, surface, tempo){
+  return '<svg class="fig" viewBox="0 0 320 220">'
+    +'<line class="suelo" x1="15" y1="196" x2="305" y2="196"/>'
+    +'<text class="surface" x="160" y="212">'+esc(surface)+'</text>'
+    +'<g>'
+    +'<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" keyTimes="0;0.5;1" dur="3s" repeatCount="indefinite"/>'
+    +'<line class="limb" x1="40" y1="190" x2="40" y2="165"/>'
+    +'<line class="limb" x1="40" y1="165" x2="100" y2="165"/>'
+    +'<line class="limb" x1="100" y1="165" x2="150" y2="165"/>'
+    +'<line class="torso" x1="150" y1="165" x2="215" y2="165"/>'
+    +'<circle class="cab" cx="240" cy="152" r="13"/>'
+    +'<line class="limb-arm" x1="215" y1="165" x2="215" y2="190"/>'
+    +'<line class="limb-arm" x1="215" y1="190" x2="250" y2="190"/>'
+    +'</g></svg>'
+    +'<div class="ley">Foco: '+esc(focus)+'</div>'
+    +'<div class="tempo">'+esc(tempo)+'</div>';
+}
+
+function sideplankSVG(focus, surface, tempo){
+  return '<svg class="fig" viewBox="0 0 320 220">'
+    +'<line class="suelo" x1="15" y1="196" x2="305" y2="196"/>'
+    +'<text class="surface" x="160" y="212">'+esc(surface)+'</text>'
+    +'<g>'
+    +'<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" keyTimes="0;0.5;1" dur="3s" repeatCount="indefinite"/>'
+    +'<line class="limb" x1="40" y1="190" x2="40" y2="165"/>'
+    +'<line class="limb" x1="40" y1="165" x2="100" y2="165"/>'
+    +'<line class="limb" x1="100" y1="165" x2="150" y2="165"/>'
+    +'<line class="torso" x1="150" y1="165" x2="215" y2="165"/>'
+    +'<circle class="cab" cx="240" cy="152" r="13"/>'
+    +'<line class="limb-arm" x1="215" y1="165" x2="215" y2="190"/>'
+    +'</g></svg>'
+    +'<div class="ley">Foco: '+esc(focus)+'</div>'
+    +'<div class="tempo">'+esc(tempo)+'</div>';
+}
+
+function bridgeSVG(focus, surface, tempo){
+  return '<svg class="fig" viewBox="0 0 320 220">'
+    +'<line class="suelo" x1="15" y1="196" x2="305" y2="196"/>'
+    +'<text class="surface" x="160" y="212">'+esc(surface)+'</text>'
+    +'<circle class="cab" cx="285" cy="180" r="13"/>'
+    +'<g transform="translate(265,180)"><g>'
+    +'<animateTransform attributeName="transform" type="rotate" values="0;22;22;0" keyTimes="0;0.35;0.65;1" dur="3s" repeatCount="indefinite"/>'
+    +'<line class="torso" x1="0" y1="0" x2="-45" y2="-8"/>'
+    +'<g transform="translate(-45,-8)">'
+    +'<line class="limb" x1="0" y1="0" x2="-30" y2="5"/>'
+    +'<g transform="translate(-30,5)">'
+    +'<line class="limb" x1="0" y1="0" x2="-10" y2="15"/>'
+    +'</g></g></g></g>'
+    +'</svg>'
+    +'<div class="ley">Foco: '+esc(focus)+'</div>'
+    +'<div class="tempo">'+esc(tempo)+'</div>';
+}
+
+var FRONT_A = {'pogohop':1,'side':1};
+
+function fig(ej){
+  var sid = estado.ses ? estado.ses.id : 1;
+  var surface = SUELO[sid].s.toUpperCase();
+  var a = ej.a, f = ej.f, tp = ej.t;
+  if(a === 'plank') return plankSVG(f, surface, tp);
+  if(a === 'sideplank') return sideplankSVG(f, surface, tp);
+  if(a === 'bridge') return bridgeSVG(f, surface, tp);
+  if(SIDE[a]) return sideAnimSVG(SIDE[a], f, surface, tp);
+  if(FRONT_A[a]) return frontSVG(a, f, surface, tp);
+  return frontSVG('pogohop', f, surface, tp);
+}
+
+/* ======== UI ======== */
+function goalTrackerHTML(current){
+  var h='<div class="goal-tracker">',activeSet=false;
+  for(var i=0;i<GOALS.length;i++){
+    var g=GOALS[i],isDone=current>=g.cm,isActive=false;
+    if(isDone){isActive=false;}else if(!activeSet){isActive=true;activeSet=true;}
+    h+='<div class="goal'+(isDone?' done':'')+(isActive?' active':'')+'"><div class="goal-icon">'+g.icon+'</div><div class="goal-name">'+g.name+'</div><div class="goal-cm">'+g.cm+' cm</div></div>';
+    if(i<GOALS.length-1)h+='<div class="goal-line'+(isDone?' done':'')+'"></div>';
+  }
+  h+='</div>';
+  return h;
+}
+function appHeader(showBack,backFn){
+  var backBtn=showBack?'<button class="header-btn" onclick="'+(backFn||'inicio()')+'">←</button>':'<button class="header-btn" onclick="abrirConfig()">⚙</button>';
+  return '<header class="app-header"><div class="brand"><div class="logo">D</div><div class="brand-info"><div class="brand-name">DESPEGUE</div><div class="brand-slogan">Del aro a la hundida</div></div></div>'+backBtn+'</header>';
+}
+function appNav(active){
+  return '<nav class="bottom-nav"><button class="nav-item'+(active==='inicio'?' active':'')+'" onclick="inicio()"><span class="nav-ic">🏠</span><span>Inicio</span></button><button class="nav-item'+(active==='entrenar'?' active':'')+'" onclick="entrenar()"><span class="nav-ic">💪</span><span>Entrenar</span></button><button class="nav-item'+(active==='config'?' active':'')+'" onclick="abrirConfig()"><span class="nav-ic">⚙️</span><span>Config</span></button></nav>';
+}
+function entrenar(){if(st.sess)abrir(st.sess.id,st.sess.i);else{var s=proxima();abrir(s.id);}}
+
+var T={dur:0,left:0,end:0,run:false,done:false,iv:null},actx=null;
+function fmt(s){return pad(Math.floor(Math.max(s,0)/60))+":"+pad(Math.max(s,0)%60)}
+function tStop(){if(T.iv){clearInterval(T.iv);T.iv=null}T.run=false}
+function tInit(s){tStop();T.dur=T.left=s;T.done=false;tPaint()}
+function tPaint(){var e=document.getElementById("crono"),b=document.getElementById("bt");
+if(e){e.textContent=T.done?"¡Listo!":fmt(T.left);e.className="crono"+(T.done?" listo":T.run?" activo":"")}
+if(b)b.textContent=T.run?"Pausa":(T.left<T.dur&&!T.done?"Reanudar":"Iniciar")}
+function tToggle(){
+try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!actx)actx=new AC();if(actx.state==="suspended")actx.resume()}}catch(e){}
+if(T.run){T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000));tStop()}
+else{if(T.done||T.left<=0){T.left=T.dur;T.done=false}T.end=Date.now()+T.left*1000;T.run=true;T.iv=setInterval(tick,250)}
+tPaint()}
+function tReset(){tStop();T.left=T.dur;T.done=false;tPaint()}
+function tick(){if(!T.run)return;var l=Math.ceil((T.end-Date.now())/1000);
+if(l<=0){tStop();T.left=0;T.done=true;tPaint();alerta()}else{T.left=l;var e=document.getElementById("crono");if(e)e.textContent=fmt(l)}}
+function alerta(){document.body.classList.remove("flash");void document.body.offsetWidth;document.body.classList.add("flash");try{if(navigator.vibrate)navigator.vibrate([220,120,220,120,400])}catch(e){}}
+function cronoHTML(){return '<div class="crono-box"><div class="crono" id="crono">00:00</div><div class="crow"><button class="btn btn-sec" id="bt" onclick="tToggle()">Iniciar</button><button class="btn btn-ghost" onclick="tReset()">Reiniciar</button></div></div>'}
+window.addEventListener("beforeunload",function(){tStop()});
+
+var wl=null;
+function wlSoporta(){return "wakeLock" in navigator}
+function wlTxt(){var on=!!(wl&&!wl.released),t=!wlSoporta()?"Pantalla activa: no compatible":"Pantalla activa: "+(on?"ON":"OFF");
+var els=document.querySelectorAll(".wl-t");for(var i=0;i<els.length;i++)els[i].textContent=els[i].classList.contains("chip")?"☀ "+t.replace("Pantalla activa: ","Pantalla: "):t}
+function pedirWL(){if(!st.wake||!wlSoporta())return wlTxt();if(wl&&!wl.released)return;
+try{navigator.wakeLock.request("screen").then(function(l){wl=l;l.addEventListener("release",function(){wl=null;wlTxt()});wlTxt()}).catch(wlTxt)}catch(e){}}
+function liberarWL(){try{if(wl)wl.release()}catch(e){}wl=null;wlTxt()}
+function toggleWL(){st.wake=!st.wake;save();if(st.wake)pedirWL();else liberarWL();render(true)}
+document.addEventListener("pointerdown",function(){if(st.wake&&wlSoporta()&&(!wl||wl.released))pedirWL()},{passive:true});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){if(st.wake&&wlSoporta()&&(!wl||wl.released))pedirWL();if(T.run)tick();wlTxt()}});
+
+function metaInfo(){
+var ini=iniF(),hoy=new Date(),tot=FIN-ini,el=Math.min(Math.max(hoy-ini,0),tot)/tot;
+var PL=Math.max(60,Math.round(tot/(7*864e5)*6*.9)),prog=Math.min(1,st.total/PL),span=META-st.r0;
+var med=st.meds.length?st.meds[st.meds.length-1].cm:null;
+var o={prog:prog,plan:st.r0+span*el,est:med!==null?med:st.r0+span*prog,med:med,proj:null};
+var dias=Math.max(1,(hoy-ini)/864e5);
+if(st.start&&st.meds.length>=1&&dias>=7){
+  var weeksEl=Math.max(1,(hoy-ini)/(7*864e5));
+  var rate=(med-st.r0)/weeksEl;
+  if(rate>0.01){var weeksToGo=(META-med)/rate;o.proj=new Date(hoy.getTime()+weeksToGo*7*864e5);}
+} else if(st.start&&st.total>=3&&dias>=5){
+  var rate2=st.total/dias;
+  o.proj=new Date(hoy.getTime()+(PL-st.total)/rate2*864e5);
+}
+return o}
+var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function hitos(){
+var ini=iniF(),f=[ini,new Date(2027,0,1),new Date(2027,1,1),new Date(2027,2,1),new Date(2027,3,1),FIN],h="",now=new Date(),cur=0;
+f=f.filter(function(d,ix){return ix===0||d>f[0]});
+for(var i=0;i<f.length;i++)if(f[i]<=now)cur=i;
+for(i=0;i<f.length;i++){var fr=Math.min(1,Math.max(0,(f[i]-ini)/(FIN-ini))),cm=(st.r0+(META-st.r0)*fr);
+h+='<span class="hito'+(i===cur?" now":"")+'">'+f[i].getDate()+" "+MES[f[i].getMonth()]+" · "+cm.toFixed(1)+" cm</span>"}
+return h}
+
+function render(keep){
+if(!keep)tStop();
+var m=document.getElementById("main");
+if(estado.vista==="inicio")m.innerHTML=vistaInicio();
+else if(estado.vista==="config")m.innerHTML=vistaConfig();
+else if(estado.vista==="checkin")m.innerHTML=vistaCheckin();
+else if(estado.vista==="checkinResult")m.innerHTML=vistaCheckinResult();
+else{m.innerHTML=vistaRutina();var p=estado.pant[estado.i];
+if(p.tipo==="ej"&&p.ej.s>0)tInit(p.ej.s);else if(p.tipo==="ronda"&&!p.ult)tInit(p.rr);
+if(p.tipo==="fin"&&!estado.marcado)marcar()}
+if(st.wake&&wlSoporta()&&(!wl||wl.released)){try{pedirWL()}catch(e){}}
+wlTxt();if(!keep)window.scrollTo(0,0)}
+
+function vistaInicio(){
+var hoy=hoyS(),n=new Date(),f=faseActual();
+var h=appHeader()+'<div class="wrap">';
+h+='<div class="fase">Hoy · '+(st.start?'Semana '+semanaN():'Sin comenzar')+'</div>';
+h+='<h1 class="fecha">'+esc(n.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"}))+'</h1>';
+if(!st.start&&!st.sess)h+=planCard();
+if(shouldCheckin())h+='<div class="card card-accent"><span class="badge intenso">📏 Check-in pendiente</span><div class="bloque">Es hora de medirte</div><div class="meta">Pasaron 2 semanas desde tu última medición</div><div class="nota">Medí tu alcance máximo y contame cómo va la carga.</div></div><button class="btn btn-primary" onclick="abrirCheckin()">Hacer check-in</button><div style="height:14px"></div>';
+if(st.sess){var s0=sesPorId(st.sess.id);h+='<div class="card card-accent"><span class="badge intenso">En curso</span><div class="bloque">'+esc(s0.t)+'</div><div class="meta">Quedaste a mitad de la rutina</div></div><button class="btn btn-primary" onclick="abrir('+s0.id+','+st.sess.i+')">Continuar rutina</button><button class="btn btn-ghost mt" onclick="descartar()">Descartar y empezar de nuevo</button><div style="height:14px"></div>'}
+else h+=tarjetaHoy(hoy,f);
+h+=goalCard()+metaCard()+cicloCard()+guiaCard();
+h+='<div class="sec">Sesiones del ciclo</div>';
+var sig=proxima();
+for(var i=0;i<SES.length;i++){var s=SES[i],d=st.done.indexOf(s.id)>=0;
+h+='<button class="fila'+(d?" done":"")+(s.id===sig.id?" sig":"")+'" onclick="abrir('+s.id+')"><span class="f">Día '+s.id+' · '+esc(s.t)+'<small>'+(s.id===sig.id?"Próxima sesión":d?"Completada":"Pendiente")+'</small></span><span class="badge sm '+s.cl+'">'+s.tag+'</span><span class="chk">✔</span></button>'}
+h+='</div>';
+return h+appNav('inicio')}
+
+function goalCard(){
+var m=metaInfo();
+return '<div class="card card-accent"><div class="fase">Camino a la hundida</div><div class="bloque">'+m.est.toFixed(1)+' cm</div><div class="meta">Tu alcance actual</div>'+goalTrackerHTML(m.est)+'</div>';
+}
+
+function tarjetaHoy(hoy,f){
+var s=proxima(),h="";
+if(st.cend===hoy&&st.done.length===0)
+return '<div class="card"><span class="badge libre">Descanso</span><div class="bloque">¡Ciclo de 4 días completo!</div><div class="nota">Hoy toca tu día de descanso. Mañana empieza el ciclo '+(st.cc+1)+'.</div></div><button class="btn btn-ghost" onclick="abrir('+s.id+')">Adelantar el siguiente ciclo</button><div style="height:14px"></div>';
+if(st.hist[hoy])return '<div class="card"><span class="badge suave">✔ Hecho hoy</span><div class="bloque">Hoy ya entrenaste</div><div class="meta">Próxima: Día '+s.id+' · '+esc(s.t)+'</div></div><button class="btn btn-ghost" onclick="abrir('+s.id+')">Adelantar la próxima sesión</button><div style="height:14px"></div>';
+if(st.rest.indexOf(hoy)>=0)return '<div class="card"><span class="badge libre">Descanso</span><div class="bloque">Hoy descansás</div><div class="nota">Tu sesión pendiente se conserva: la próxima vez toca Día '+s.id+' · '+esc(s.t)+'.</div></div><button class="btn btn-ghost" onclick="quitarDescanso()">Mejor entreno hoy</button><div style="height:14px"></div>';
+var r=rondasDe(s),ej=s.b.map(function(e){return e.n}).join(" · ");
+h='<div class="card card-accent"><span class="badge '+s.cl+'">'+s.tag+'</span><div class="meta" style="margin-top:8px">Toca hoy · Día '+s.id+' de 4</div><div class="bloque">'+esc(s.t)+'</div><div class="meta">Ciclo '+(st.cc+1)+' · '+r+' rondas · Fase '+f+'</div><div class="nota">'+esc(NIV[f])+'</div><div class="inc" style="margin-top:10px;font-size:13px;color:var(--mut)">'+esc(ej)+'</div></div>'+sueloBox(s);
+h+='<button class="btn btn-primary" onclick="abrir('+s.id+')">Comenzar rutina</button><button class="btn btn-ghost mt" onclick="hoyDescanso()">Hoy descanso (la sesión pasa al próximo día)</button><div style="height:14px"></div>';
+return h}
+
+function escalar(e){
+var f=1+Math.max(0,nivel()-3)*.1;
+if(f===1)return e;
+var c={};for(var k in e)c[k]=e[k];
+if(e.s){c.s=Math.round(e.s*f);c.r=String(c.s)+" segundos"}
+else{var m=e.r.match(/^(\d+)(.*)$/);if(m){var v=Math.round(+m[1]*f);c.r=v+m[2]}}
+return c}
+
+function abrirConfig(){estado.vista="config";render()}
+function vistaConfig(){
+var h=appHeader(true,'inicio()')+'<div class="wrap">';
+h+='<h1 class="fecha">Configuración</h1>';
+h+='<div class="card"><b>Dificultad</b><div class="row" style="margin-top:10px"><button class="mini" onclick="cambiarNivel(-1)">−</button><div style="flex:1;text-align:center;font-size:26px;font-weight:900;color:var(--ac)">Nivel '+nivel()+'</div><button class="mini" onclick="cambiarNivel(1)">+</button></div><div class="small">'+esc(NIV[faseActual()])+'</div></div>';
+h+='<div class="card"><b>Inicio previsto</b><div style="display:flex;gap:8px;margin-top:10px"><input class="inp" type="date" id="plan" value="'+esc(st.plan)+'"><button class="btn btn-sec" style="width:100px;min-height:48px;font-size:15px" onclick="guardarPlan()">Guardar</button></div></div>';
+h+='<div class="card row"><div><b>Pantalla encendida</b><div class="small wl-t" style="margin:0">Pantalla activa: OFF</div></div><button class="sw'+(st.wake?" on":"")+'" onclick="toggleWL()">'+(st.wake?"ON":"OFF")+'</button></div>';
+h+='<div class="card row"><div><b>Ciclo actual</b><div class="small" style="margin:0">Ciclo '+(st.cc+1)+'</div></div><div style="display:flex;gap:8px"><button class="mini" onclick="cambiarCiclo(-1)">−</button><button class="mini" onclick="cambiarCiclo(1)">+</button></div></div>';
+h+='<div class="card"><b>Historial de check-ins</b>';
+if(st.checkinHistory.length===0)h+='<div class="small">Todavía no hiciste ningún check-in.</div>';
+else{for(var i=st.checkinHistory.length-1;i>=0;i--){var c=st.checkinHistory[i];h+='<div class="small" style="margin-top:6px">📅 '+esc(c.fecha)+' · '+c.cm+' cm · Carga: '+esc(c.carga)+' · Ajuste: '+(c.ajuste>=0?"+":"")+c.ajuste+' niveles</div>'}}
+h+='</div>';
+h+='<button class="btn btn-ghost mt" onclick="reiniciar()">Reiniciar todo el progreso</button></div>';
+return h+appNav('config')}
+function planCard(){var d=Math.ceil((parseF(st.plan)-new Date())/864e5),f=st.plan.split("-").reverse().join("/");
+return '<div class="card"><span class="badge libre">Sin empezar</span><div class="bloque">'+(d>0?"Faltan "+d+" días":"Tu fecha ya llegó")+'</div><div class="meta">Inicio previsto: '+esc(f)+'</div><div class="nota">Las semanas y el avance hacia el aro cuentan desde tu primera sesión completada.</div></div>'}
+function guardarPlan(){var v=document.getElementById("plan").value;if(v){st.plan=v;save();render()}}
+function cicloCard(){
+var pts="";for(var i=0;i<4;i++)pts+='<div class="punto'+(i<st.done.length?" on":"")+'"></div>';
+var m=metaInfo(),dias=Math.max(0,Math.ceil((FIN-new Date())/864e5));
+return '<div class="card"><b>Avance del ciclo</b><div class="puntos">'+pts+'</div><div class="pt">'+st.done.length+' de 4 días activos · '+st.cc+' ciclos completos</div>'
++'<div class="bar"><i style="width:'+Math.round(m.prog*100)+'%"></i></div><div class="pt">'+Math.round(m.prog*100)+'% del plan hacia el aro · faltan '+dias+' días para el 1/5/2027</div></div>'}
+
+function guiaCard(){return '<div class="card"><b>👟 Suelo y calzado por sesión</b><div class="small" style="font-size:14px;color:var(--txt);line-height:1.7">• Día 1: <b>Championes</b> + <b>Pasto</b><br>• Día 2: <b>Championes</b> + <b>Hormigón</b><br>• Día 3: <b>Descalzo</b> + <b>Pasto</b><br>• Día 4: <b>Championes</b> + <b>Pasto</b><br><br>⛔ Nunca saltes en bajada ni en pendiente. Con el piso mojado, no saltes.</div></div>'}
+
+function metaCard(){
+var m=metaInfo(),h='<div class="card"><b>🏀 Objetivo: tocar el aro</b>';
+h+='<div class="kpi"><div><b>'+m.est.toFixed(1)+'</b><span>Alcance</span></div><div><b>'+m.plan.toFixed(1)+'</b><span>Plan hoy</span></div><div><b>'+META+'</b><span>Meta</span></div></div>';
+var d=m.est-m.plan;
+h+='<div class="nota'+(d>=0.5?' ok':'')+'">'+(d>=0.5?"Vas adelantado al plan. ¡Seguí completando los ciclos!":d<=-0.5?"Vas algo atrasado: completá los 4 días de cada ciclo para recuperar.":"Vas en línea con el plan.")+'</div>';
+if(m.proj)h+='<div class="small">Con tu ritmo actual, la meta llegaría hacia '+MES[m.proj.getMonth()]+" "+m.proj.getFullYear()+(m.proj<FIN?" (antes de lo previsto)":"")+".</div>";
+h+='<div class="hitos">'+hitos()+'</div>';
+h+='<div style="display:flex;gap:8px;margin-top:12px"><input class="inp" type="number" id="med" inputmode="decimal" placeholder="Alcance medido (cm)"><button class="btn btn-sec" style="width:100px;min-height:48px;font-size:15px" onclick="guardarMed()">Guardar</button></div>';
+if(st.meds.length>0){
+h+='<div class="small" style="margin-top:10px"><b>Historial:</b> '+st.meds.slice(-4).map(function(x){return x.cm+" cm ("+x.d.split("-").reverse().slice(0,2).join("/")+")"}).join(" · ")+'</div>';
+}
+h+='<div class="small">Medí cada 2 semanas: marcá la pared con tiza en el punto más alto que tocás saltando.</div></div>';
+return h}
+
+function abrirCheckin(){estado.vista="checkin";render()}
+function vistaCheckin(){
+var h=appHeader(true,'inicio()')+'<div class="wrap">';
+h+='<h1 class="fecha">Check-in de 2 semanas</h1>';
+h+='<div class="card card-accent"><div class="fase">Medición</div><div class="bloque">¿Cuál es tu alcance máximo ahora?</div><div class="meta">Medí con la misma técnica que usaste al inicio (pared con tiza).</div><div style="display:flex;gap:8px;margin-top:14px;align-items:center"><input class="inp" type="number" id="ckAlt" inputmode="decimal" placeholder="Ej: 296"><span style="font-weight:900;color:var(--ac);font-size:18px">cm</span></div></div>';
+h+='<div class="card"><div class="fase">Carga de entrenamiento</div><div class="bloque">¿Cómo sentís la carga?</div>';
+var ops=[["muy_facil","Muy fácil","Podría hacer mucho más"],["facil","Fácil","Puedo con todo sin problema"],["justo","Justo","Es un reto, pero lo completo"],["dificil","Difícil","Me cuesta terminar las series"],["muy_dificil","Muy difícil","No llego o la técnica se rompe"]];
+for(var i=0;i<ops.length;i++){h+='<button class="fila" style="margin-top:8px" onclick="seleccionarCarga(\''+ops[i][0]+'\')" id="op_'+ops[i][0]+'"><span class="f"><b>'+ops[i][1]+'</b><small>'+ops[i][2]+'</small></span></button>'}
+h+='</div>';
+h+='<button class="btn btn-primary" onclick="enviarCheckin()">Guardar y actualizar plan</button></div>';
+return h+appNav('')}
+
+var cargaSel=null;
+function seleccionarCarga(v){cargaSel=v;
+var ops=document.querySelectorAll('#main .fila');for(var i=0;i<ops.length;i++)ops[i].classList.remove('selected');
+var el=document.getElementById('op_'+v);if(el)el.classList.add('selected');
+}
+
+function enviarCheckin(){
+var altEl=document.getElementById("ckAlt");
+var alt=altEl?parseFloat(String(altEl.value).replace(",",".")):null;
+if(!alt||alt<150||alt>400){alert("Ingresá un alcance válido entre 150 y 400 cm.");return}
+if(!cargaSel){alert("Elegí cómo sentís la carga.");return}
+var fecha=hoyS();
+var weeks=Math.max(1,semanaN());
+var esperado=expectedHeightAt(weeks);
+var diff=alt-esperado;
+var ajuste=0,msg="";
+if(diff<=-3){ajuste=2;msg="Vas atrasado ("+diff.toFixed(1)+" cm). Subo la intensidad +2 niveles para compensar."}
+else if(diff<-1){ajuste=1;msg="Vas un poco atrasado ("+diff.toFixed(1)+" cm). Subo la intensidad +1 nivel."}
+else{msg="Vas en línea o adelantado ("+diff.toFixed(1)+" cm). Mantengo la intensidad."}
+if(cargaSel==="muy_facil"){ajuste+=1;msg+=" La carga es muy fácil, así que subo un nivel extra."}
+if(cargaSel==="muy_dificil"){ajuste-=1;msg+=" La carga es muy difícil, así que bajo un nivel para recuperar."}
+st.up=Math.max(-2,Math.min(9,(st.up||0)+ajuste));
+st.lastCheckin=fecha;
+st.meds.push({d:fecha,cm:alt});
+if(!st.r0)st.r0=alt;
+var etaMsg="";
+var ini=parseF(st.start||st.plan);
+var weeksEl=Math.max(1,(Date.now()-ini)/(7*864e5));
+var rate=(alt-st.r0)/weeksEl;
+if(rate>0.01){
+  var weeksToGo=(META-alt)/rate;
+  var proj=new Date(Date.now()+weeksToGo*7*864e5);
+  var diffDays=Math.round((proj-FIN)/(864e5));
+  etaMsg="Con tu ritmo actual ("+rate.toFixed(2)+" cm/semana), llegarías a 305 cm hacia "+MES[proj.getMonth()]+" "+proj.getFullYear()+".";
+  if(diffDays<0)etaMsg+=" Eso es "+Math.abs(diffDays)+" días antes de mayo. ¡Vas muy bien!";
+  else if(diffDays>0)etaMsg+=" Eso es "+diffDays+" días después de mayo. Podés ajustar con los niveles.";
+  else etaMsg+=" Eso es justo en mayo.";
+}
+st.checkinResult={fecha:fecha,cm:alt,esperado:esperado,diff:diff,ajuste:ajuste,carga:cargaSel,msg:msg,etaMsg:etaMsg};
+st.checkinHistory.push({fecha:fecha,cm:alt,carga:cargaSel,ajuste:ajuste});
+save();
+estado.vista="checkinResult";render();
+}
+
+function vistaCheckinResult(){
+var r=st.checkinResult;
+if(!r){inicio();return ""}
+var h=appHeader(true,'inicio()')+'<div class="wrap">';
+h+='<h1 class="fecha">Check-in guardado</h1>';
+h+='<div class="card card-accent"><span class="badge suave">✔ Hecho</span><div class="bloque">'+r.cm+' cm</div><div class="meta">Esperado: '+r.esperado.toFixed(1)+' cm · Diferencia: '+(r.diff>=0?"+":"")+r.diff.toFixed(1)+' cm</div></div>';
+h+='<div class="card"><b>Ajuste de intensidad</b><div class="nota ok">'+esc(r.msg)+'</div><div class="meta" style="margin-top:10px">Nivel actual: <b style="color:var(--ac)">'+nivel()+'</b></div></div>';
+if(r.etaMsg)h+='<div class="card"><b>Proyección de llegada</b><div class="nota">'+esc(r.etaMsg)+'</div></div>';
+h+='<button class="btn btn-primary mt" onclick="inicio()">Volver al inicio</button></div>';
+return h+appNav('')}
+
+function vistaRutina(){
+var p=estado.pant[estado.i],pct=Math.max(4,Math.round((estado.i+1)/estado.pant.length*100)),cuerpo="",pie="";
+var f=faseActual();
+var cab='<div class="prog"><div class="prog-bar"><div class="prog-fill" style="width:'+pct+'%"></div></div></div><div class="topbar"><button class="chip" onclick="atras()">← Atrás</button><button class="chip wl-t" onclick="toggleWL()">☀ Pantalla: OFF</button><button class="chip" onclick="salir()">Salir</button></div><div class="fase" style="text-align:center;margin-bottom:6px;color:var(--ac)">Fase '+f+' · Semana '+semanaN()+'</div>';
+if(p.tipo==="ej"){
+var faseTxt=p.fase==="cal"?"Calentamiento":p.fase==="est"?"Enfriamiento":"Ronda "+p.ronda+" de "+p.rondas;
+cuerpo='<div class="fase">'+faseTxt+'</div><div class="ronda">Ejercicio '+p.idx+' de '+p.total+'</div><h1 class="ej-nombre">'+esc(p.ej.n)+'</h1><div class="reps">'+esc(p.ej.r)+'</div><div class="video">'+fig(p.ej)+'</div><p class="desc">'+esc(p.ej.d)+'</p>';
+if(p.fase==="main")cuerpo+='<div class="descanso">'+esc(estado.ses.rest)+'</div>';
+if(p.ej.s>0)cuerpo+=cronoHTML();
+if(estado.i===0)cuerpo=sueloBox(estado.ses)+cuerpo;
+pie='<div class="footer"><button class="btn btn-primary" onclick="sig()">Siguiente →</button></div>'}
+else if(p.tipo==="trans"){cuerpo='<div class="centro"><div class="icono">🔥</div><h1>Calentamiento completo</h1><p>Ahora: '+esc(estado.ses.t)+'. '+p.rondas+' rondas de '+estado.ses.b.length+' ejercicios.</p></div>';pie='<div class="footer"><button class="btn btn-primary" onclick="sig()">Empezar</button></div>'}
+else if(p.tipo==="ronda"){
+cuerpo='<div class="centro"><div class="icono">✅</div><h1>Ronda '+p.ronda+' de '+p.rondas+' completa</h1><p>'+(p.ult?"Bloque principal listo. Ahora el enfriamiento, sin apuro.":"Descansá "+p.rr+" segundos y seguimos.")+'</p></div>'+(p.ult?"":cronoHTML());
+pie='<div class="footer"><button class="btn btn-primary" onclick="sig()">'+(p.ult?"Ir al enfriamiento":"Seguir")+'</button></div>'}
+else{var n=W.length+C.length+estado.ses.b.length*p.rondas;
+var contactos=estado.ses.b.filter(function(e){return ["jump","hop","broad","side","pogohop","splitjump"].indexOf(e.a)>=0}).reduce(function(acc,e){var m=e.r.match(/^(\d+)/);return acc+(m?+m[1]:0)*p.rondas},0);
+cuerpo='<div class="centro"><div class="icono">🏆</div><h1>¡Rutina completa!</h1><p>Día marcado como hecho'+(estado.mins?' en '+estado.mins+' min':'')+'. Tomá agua y comé algo con proteína.</p><div class="stats"><div class="stat"><b>'+n+'</b><span>Ejercicios</span></div><div class="stat"><b>'+p.rondas+'</b><span>Rondas</span></div><div class="stat"><b>'+st.done.length+'/4</b><span>Ciclo</span></div></div><div class="contactos">Contactos: ~'+contactos+'</div></div>';
+pie='<div class="footer"><button class="btn btn-primary" onclick="inicio()">Volver al inicio</button></div>'}
+return '<div class="rut">'+cab+cuerpo+'</div>'+pie}
+
+function construir(s){
+var r=rondasDe(s),a=[],i,j,k;
+for(i=0;i<W.length;i++)a.push({tipo:"ej",fase:"cal",ej:W[i],idx:i+1,total:W.length});
+a.push({tipo:"trans",rondas:r});
+for(k=1;k<=r;k++){for(j=0;j<s.b.length;j++)a.push({tipo:"ej",fase:"main",ej:escalar(s.b[j]),idx:j+1,total:s.b.length,ronda:k,rondas:r});
+a.push({tipo:"ronda",ronda:k,rondas:r,ult:k===r,rr:s.rr})}
+for(i=0;i<C.length;i++)a.push({tipo:"ej",fase:"est",ej:C[i],idx:i+1,total:C.length});
+a.push({tipo:"fin",rondas:r});return a}
+function abrir(id,i){var s=sesPorId(id);estado={vista:"rutina",ses:s,pant:construir(s),i:i||0,marcado:false};
+var prev=(i!==undefined&&st.sess&&st.sess.id===id&&st.sess.t0)?st.sess.t0:Date.now();
+st.sess={id:id,i:estado.i,t0:prev};save();pedirWL();render()}
+function sig(){if(estado.i<estado.pant.length-1){estado.i++;st.sess={id:estado.ses.id,i:estado.i,t0:st.sess&&st.sess.t0||Date.now()};save();try{if(navigator.vibrate)navigator.vibrate(15)}catch(e){}render()}}
+function atras(){if(estado.i>0){estado.i--;st.sess={id:estado.ses.id,i:estado.i,t0:st.sess&&st.sess.t0||Date.now()};save();render()}else inicio(true)}
+function salir(){var ok=true;try{ok=confirm("¿Salir? Tu avance se guarda y podés continuar después.")}catch(e){}if(ok)inicio(true)}
+function inicio(keepSess){tStop();liberarWL();if(!keepSess&&st.sess){st.sess=null;save()}estado={vista:"inicio",ses:null,pant:[],i:0,marcado:false};render()}
+function descartar(){st.sess=null;save();render()}
+function marcar(){
+if(estado.marcado)return;
+estado.marcado=true;var id=estado.ses.id,hoy=hoyS();
+if(!st.start)st.start=hoy;
+estado.mins=st.sess&&st.sess.t0?Math.round((Date.now()-st.sess.t0)/60000):0;
+if(st.done.indexOf(id)<0)st.done.push(id);
+st.total++;st.hist[hoy]=id;st.sess=null;
+if(st.done.length>=4){st.cc++;st.done=[];st.cend=hoy}
+save();liberarWL()}
+function hoyDescanso(){var h=hoyS();if(st.rest.indexOf(h)<0)st.rest.push(h);save();render()}
+function quitarDescanso(){var h=hoyS(),i=st.rest.indexOf(h);if(i>=0)st.rest.splice(i,1);save();render()}
+function cambiarCiclo(d){st.cc=Math.max(0,st.cc+d);save();render()}
+function cambiarNivel(d){st.up=Math.min(9,Math.max(-2,(st.up||0)+d));save();render()}
+function guardarMed(){var v=parseFloat(String(document.getElementById("med").value).replace(",","."));
+if(!(v>150&&v<400))return;if(!st.meds.length)st.r0=v;st.meds.push({d:hoyS(),cm:v});save();render()}
+function reiniciar(){var ok=false;try{ok=confirm("¿Borrar todo el progreso?")}catch(e){}if(ok){st=def();save();render()}}
+
+render();
+
+/* ======== REGISTRO DEL SERVICE WORKER PARA GITHUB PAGES ======== */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    // Calcula el scope base automáticamente (ej: /despegue-pwa/)
+    var scope = new URL("./", location.href).pathname;
+    navigator.serviceWorker.register("./sw.js", {
+      scope: scope,
+      updateViaCache: "none"
+    })
+    .then(function(registration) {
+      console.log("Service Worker registrado con éxito. Scope:", registration.scope);
+    })
+    .catch(function(error) {
+      console.error("Error al registrar el Service Worker:", error);
+    });
+  });
+}
+</script>
+</body>
+</html>
